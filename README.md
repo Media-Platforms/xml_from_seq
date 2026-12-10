@@ -67,3 +67,9 @@ print(XML(item))
 
 You can pass an integer `indent` parameter to the `XML()` function to indent the output XML by
 that many tabs.
+
+### Character handling
+
+Characters outside the XML 1.0 `Char` production are removed from element text, attribute
+values, and CDATA content (C0 controls except tab, LF, and CR; lone surrogates; U+FFFE and
+U+FFFF). The `xml_text()` helper applies the same rules. `&`, `<`, and `>` are escaped as usual.
